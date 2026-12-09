@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demelash Abiye Deguale</title>
+<meta name="description" content="Portfolio of Demelash Abiye Deguale, Mechanical & Materials Engineer: CAD, FEA, sustainable manufacturing and deep reinforcement learning for robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, but professional: a confident engineer's portfolio, calm and precise
+   IDEA   an engineering drawing sheet: drafting grid, dimension lines, a title block
+   PICTURE the turbine blade from his B.Eng thesis, drawn with an FEA stress contour, plus a robot path on a grid world
+   COLOUR white sheet, ink #12161c, cobalt #1846d1 bands, stress-red #ff4a1c accent; night #0b1020
+   TYPE   Barlow Condensed (DIN-like drafting lettering) + IBM Plex Sans
+   LAYOUT laptop: name and summary across the top-left with title block, blade drawing large right/below; phone: name, drawing, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#12161c,#e8ecf5);--mute:light-dark(#4a5361,#a6afc2);--line:light-dark(#d6dbe4,#253050);--grid:light-dark(#eef1f6,#121a33);--blue:light-dark(#1846d1,#5b86ff);--band:light-dark(#1846d1,#14245e);--red:#ff4a1c;--panel:light-dark(#f4f6fa,#111933)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,44px);font-weight:700}
+h3{font-size:22px;font-weight:600}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sheet{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px max(5vw,16px)}
+nav .brand{font:700 22px "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:2px 16px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0}
+nav .links a:hover{color:var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.who{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.who img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.role{font:600 20px "Barlow Condensed",sans-serif;color:var(--blue);margin-top:6px}
+h1{font-size:clamp(44px,6vw,72px);font-weight:700}
+.lead{font-size:17px;max-width:62ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:4px;font-weight:600;text-decoration:none;border:1.5px solid var(--blue);color:var(--blue);background:var(--bg)}
+.btn.solid{background:var(--blue);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);background:var(--bg);font-size:14px}
+.tb div{padding:8px 10px;border-right:1px solid var(--ink)}
+.tb div:last-child{border-right:0}
+.tb b{display:block;font:700 clamp(19px,1.8vw,24px) "Barlow Condensed",sans-serif;color:var(--ink)}
+.tb span{color:var(--mute)}
+.draw{position:relative;border:1.5px solid var(--ink);background:var(--bg);min-height:420px;display:flex;flex-direction:column}
+.draw .fig{flex:1;position:relative;min-height:360px}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.draw .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding:8px 12px;font-size:14px;color:var(--mute)}
+.draw .cap b{color:var(--ink)}
+svg text{font-family:"IBM Plex Sans",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.blue{background:var(--band);color:#fff}
+.blue h2,.blue h3{color:#fff}
+.blue .sub{color:#d6e0ff}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;margin-bottom:28px}
+.head p{max-width:56ch;color:var(--mute);margin:0}
+.blue .head p{color:#d6e0ff}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.25)}
+.skills div{background:var(--band);padding:18px}
+.skills h3{font-size:20px;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:14px;padding:3px 10px;border-radius:3px;background:rgba(255,255,255,.14);color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.tl li{position:relative;padding:0 0 26px 22px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--bg);border:2px solid var(--ink);transform:rotate(45deg)}
+.tl li.now::before{background:var(--red);border-color:var(--red)}
+.when{font-size:14px;color:var(--mute);white-space:nowrap}
+.org{color:var(--blue);font-weight:500}
+.tl ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
+.tl ul li{padding:0 0 4px;border:0}
+.tl ul li::before{display:none}
+.grade{display:inline-block;font:700 18px "Barlow Condensed",sans-serif;border:1.5px solid var(--red);color:var(--red);padding:0 8px;border-radius:3px;margin-left:6px;white-space:nowrap}
+.research{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.gridworld{border:1.5px solid var(--ink);background:var(--bg)}
+.gridworld .fig{min-height:340px}
+.algos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.algos span{font:600 18px "Barlow Condensed",sans-serif;padding:4px 12px;border:1.5px solid var(--ink);border-radius:3px}
+.pub{border-left:4px solid var(--red);padding:14px 18px;background:var(--panel);margin-top:18px}
+.pub i{display:block;color:var(--ink);font-style:normal;font-weight:600;margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{border:1.5px solid var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:150px;border-bottom:1.5px solid var(--ink);background:var(--panel)}
+.card svg text{font-size:12px}
+.card .body{padding:16px 18px 18px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px;margin-bottom:10px}
+.card .tags li{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cgroup{margin-top:34px}
+.cgroup>h3{font-size:24px;margin-bottom:4px}
+.cgroup>p{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.cert{border:1.5px solid var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.cert button{all:unset;cursor:zoom-in;display:block;background:var(--panel);border-bottom:1.5px solid var(--ink);aspect-ratio:4/3;padding:10px}
+.cert button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.cert img{width:100%;height:100%;object-fit:contain;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .2s}
+.cert button:hover img{transform:scale(1.03)}
+.cert .ct{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.cert b{font-weight:600;line-height:1.35}
+.cert span{color:var(--mute);font-size:14px}
+.cert a{font-size:14px;margin-top:auto;padding-top:6px}
+.also{margin-top:30px;padding:14px 18px;background:var(--panel);border-left:4px solid var(--blue);font-size:15px;color:var(--mute)}
+.also b{color:var(--ink)}
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;color:#fff}
+dialog::backdrop{background:rgba(5,10,25,.86)}
+.lb{display:grid;gap:10px}
+.lb img{width:100%;max-height:78vh;object-fit:contain;background:#fff}
+.lbbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lbbar p{margin:0 auto 0 0;font-size:15px}
+.lbbar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:4px;border:1.5px solid #fff;background:transparent;color:#fff;font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.lbbar button:focus-visible{outline:3px solid var(--red)}
+.list{list-style:none;margin:12px 0 0;padding:0}
+.list li{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.list li span:first-child{flex:1 1 14em}
+.list li span:last-child{color:var(--mute);font-size:14px;white-space:nowrap}
+.lang{display:grid;gap:12px;margin-top:14px}
+.lang .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.lang .bar{height:10px;background:var(--panel);border:1px solid var(--line)}
+.lang .bar i{display:block;height:100%;background:var(--blue)}
+.lang .lv{font-weight:600;text-align:right}
+.lang small{grid-column:2/4;color:var(--mute);font-size:13px;margin-top:-8px}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.contact h2{font-size:clamp(36px,5vw,56px)}
+.cbox{display:grid;gap:10px}
+.cline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);padding:12px 14px;border-radius:4px}
+.cline span{color:#d6e0ff;font-size:14px;display:block}
+.cline b{color:#fff;overflow-wrap:anywhere;font-weight:500}
+.cline button,.cline a.go{min-height:44px;padding:0 16px;border-radius:4px;border:0;background:#fff;color:#1846d1;font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.research,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.cols,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tb div:nth-child(2){border-right:0}.tb div:nth-child(-n+2){border-bottom:1px solid var(--ink)}.draw,.draw .fig{min-height:300px}.who img{width:68px;height:68px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tok{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">D. A. Deguale</a>
+  <div class="links"><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#awards">Awards</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="band sheet" id="top"><div class="wrap hero">
+  <div>
+    <div class="who">
+      <img src="photo.jpg" alt="Portrait of Demelash Abiye Deguale" width="88" height="88">
+      <div><div class="role">Mechanical &amp; Materials Engineer</div><div style="color:var(--mute);font-size:15px">Saint-Étienne, France</div></div>
+    </div>
+    <h1>Demelash Abiye Deguale</h1>
+    <p class="lead" style="margin-top:18px">Erasmus Mundus scholar in Sustainable Manufacturing and Materials Engineering for Industry 4.0, studying across France and Italy. I combine CAD and FEA with machine learning, and I've published research on deep reinforcement learning for mobile robot path planning.</p>
+    <p class="lead">I'm looking for a <strong>materials, mechanical or manufacturing engineering</strong> role where I can use simulation-driven and data-driven design.</p>
+    <div class="btns">
+      <a class="btn solid" href="#contact">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/demelash-abiye">LinkedIn</a>
+      <a class="btn" href="#projects">See projects</a>
+    </div>
+    <div class="tb" aria-label="Key facts">
+      <div><b>3.90 / 4.0</b><span>M.Eng. GPA</span></div>
+      <div><b>Sensors 2024</b><span>Peer-reviewed paper</span></div>
+      <div><b>3 schools</b><span>Erasmus Mundus master's</span></div>
+      <div><b>4 languages</b><span>English C2, French B1</span></div>
+    </div>
+  </div>
+  <figure class="draw" style="margin:0">
+    <div class="fig" id="blade" role="img" aria-label="Engineering drawing of a turbine blade with a stress contour from finite element analysis"></div>
+    <figcaption class="cap"><span><b>Turbine blade, structural and thermal FEA</b> · B.Eng. thesis, UESTC</span><span>SolidWorks · ANSYS · BP neural network</span></figcaption>
+  </figure>
+</div></header>
+
+<section class="band blue" id="skills"><div class="wrap">
+  <div class="head"><h2>Technical skills</h2><p>From the 3D model through simulation to the code that optimises it.</p></div>
+  <div class="skills">
+    <div><h3>CAD &amp; design</h3><ul class="tags"><li>SolidWorks</li><li>AutoCAD</li><li>Autodesk Inventor</li></ul></div>
+    <div><h3>Simulation &amp; analysis</h3><ul class="tags"><li>ANSYS structural</li><li>ANSYS thermal</li><li>FEA</li><li>ANN-based design optimisation</li></ul></div>
+    <div><h3>Programming &amp; data</h3><ul class="tags"><li>Python</li><li>MATLAB</li><li>SQL</li><li>C/C++ (basic)</li></ul></div>
+    <div><h3>Robotics &amp; automation</h3><ul class="tags"><li>ROS</li><li>Gazebo</li><li>Deep RL: SAC, DQN</li><li>Path planning</li></ul></div>
+    <div><h3>Machine learning</h3><ul class="tags"><li>Neural networks</li><li>PyTorch (basics)</li><li>TensorFlow (basics)</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap cols">
+  <div>
+    <h2 style="margin-bottom:26px">Experience</h2>
+    <ul class="tl">
+      <li><h3>Research Assistant</h3><div class="org">Tianjin University</div><div class="when">Sep 2024 – Aug 2025 · Tianjin, China</div>
+        <ul><li>Contributed to research in mechanical engineering and intelligent systems.</li><li>Did literature reviews, collected data and ran experimental validation for the research team.</li></ul></li>
+      <li><h3>Research Assistant</h3><div class="org">Central South University</div><div class="when">Sep 2022 – Jun 2024 · Changsha, China</div>
+        <ul><li>Developed and evaluated deep reinforcement learning algorithms for mobile robot path planning.</li><li>Co-developed PF-SAC, PF-SAC-Risk and PMR-Dueling DQN, improving path quality, collision avoidance and learning efficiency in Gazebo and grid-world simulations.</li><li>Contributed to a peer-reviewed paper in <em>Sensors</em> (2024).</li></ul></li>
+    </ul>
+  </div>
+  <div id="education">
+    <h2 style="margin-bottom:26px">Education</h2>
+    <ul class="tl">
+      <li class="now"><h3>Erasmus Mundus Joint Master's, META4.0</h3><div class="org">École Centrale de Lyon · Politecnico di Torino · Mines Saint-Étienne</div><div class="when">Sep 2025 – Sep 2027 · France &amp; Italy</div>
+        <ul><li>M.Sc. Mechanical Engineering, École Centrale de Lyon</li><li>M.Sc. Materials Engineering for Industry 4.0, Polytechnic University of Turin</li><li>M.Sc. Sustainable Manufacturing, École des Mines de Saint-Étienne</li></ul></li>
+      <li><h3>M.Eng. Control Science &amp; Engineering <span class="grade">3.90/4.0</span></h3><div class="org">Central South University</div><div class="when">Sep 2021 – Jul 2024 · Changsha, China</div>
+        <ul><li>Thesis: path planning of mobile robots in complex environments using improved deep reinforcement learning.</li></ul></li>
+      <li><h3>B.Eng. Mechanical Engineering <span class="grade">3.77/4.0</span></h3><div class="org">University of Electronic Science and Technology of China</div><div class="when">Sep 2017 – Jul 2021 · Chengdu, China</div>
+        <ul><li>Mechanical design, manufacturing &amp; automation.</li><li>Thesis: multidisciplinary optimisation of a turbine blade under reliability constraints.</li></ul></li>
+      <li><h3>Pre-Engineering Program <span class="grade">3.94/4.0</span></h3><div class="org">Addis Ababa Science and Technology University</div><div class="when">Sep 2016 – Jun 2017 · Ethiopia</div>
+        <ul><li>Earned a government scholarship for undergraduate study abroad.</li></ul></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band sheet" id="research" style="border-block:1px solid var(--line)"><div class="wrap research">
+  <figure class="gridworld" style="margin:0">
+    <div class="fig" id="world" role="img" aria-label="Grid world with obstacles and a robot's planned path from start to goal"></div>
+    <figcaption class="cap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1.5px solid var(--ink);padding:8px 12px;font-size:14px;color:var(--mute)"><span><b style="color:var(--ink)">Grid-world path planning</b> · illustration</span><span>Start ▸ goal, avoiding obstacles</span></figcaption>
+  </figure>
+  <div>
+    <h2>Research: teaching robots to find safer paths</h2>
+    <p style="margin-top:14px">For my master's thesis I worked on how a mobile robot plans a route through a cluttered environment. We improved deep reinforcement learning agents so they learn faster, keep further from obstacles and produce smoother paths, testing them in grid worlds and in Gazebo.</p>
+    <div class="algos"><span>PF-SAC</span><span>PF-SAC-Risk</span><span>PMR-Dueling DQN</span></div>
+    <div class="pub">Publication
+      <i>“Enhancing Stability and Performance in Mobile Robot Path Planning with PMR-Dueling DQN Algorithm.”</i>
+      <span style="color:var(--mute)">Deguale, D.A., Yu, L., Sinshaw, L.M., Li, K. <em>Sensors</em> 24(5), 1523, 2024.</span><br>
+      <a href="https://doi.org/10.3390/s24051523">Read the paper (open access)</a> · <span style="color:var(--mute)">DOI: 10.3390/s24051523</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <div class="head"><h2>Projects</h2><p>Hands-on builds in robotics, computer vision and software.</p></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="certificates" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="head"><h2>Certifications &amp; training</h2><p>Select a certificate to view it full size.</p></div>
+  <div id="certs"></div>
+  <p class="also"><b>Also attended:</b> ICLEI Southeast Asia, “Fireside chat on SEA cities’ renewable energy journeys” (RENEW Southeast Asia, July 2025) and the Daring Cities 2025 session “Universal risks, universal resilience” (August 2025).</p>
+</div></section>
+
+<section class="band sheet" id="awards" style="border-top:1px solid var(--line)"><div class="wrap two">
+  <div><h2>Honours</h2><ul class="list">
+    <li><span>Erasmus Mundus Full Scholarship, European Commission</span><span>2025</span></li>
+    <li><span>Full M.Sc. Scholarship, Central South University</span><span>M.Eng.</span></li>
+    <li><span>Government B.Sc. Scholarship, UESTC</span><span>B.Eng.</span></li>
+    <li><span>Third Prize, Academic Achievement Award, UESTC</span><span>2019–20</span></li>
+  </ul></div>
+  <div><h2>Languages</h2><div class="lang">
+    <div class="row"><span>Amharic</span><div class="bar"><i style="width:100%"></i></div><span class="lv">Native</span></div>
+    <div class="row"><span>English</span><div class="bar"><i style="width:100%"></i></div><span class="lv">C2</span><small>IELTS 7.5</small></div>
+    <div class="row"><span>Mandarin</span><div class="bar"><i style="width:50%"></i></div><span class="lv">B1</span><small>HSK 3, score 232</small></div>
+    <div class="row"><span>French</span><div class="bar"><i style="width:50%"></i></div><span class="lv">B1</span></div>
+  </div></div>
+</div></section>
+
+<dialog id="lb" aria-label="Certificate viewer"><div class="lb">
+  <img id="lbimg" alt="">
+  <div class="lbbar"><p id="lbcap"></p><button type="button" id="lbprev" aria-label="Previous certificate">‹ Prev</button><button type="button" id="lbnext" aria-label="Next certificate">Next ›</button><button type="button" id="lbclose">Close</button></div>
+</div></dialog>
+
+<section class="band blue" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Let's build something efficient and sustainable</h2>
+    <p class="sub" style="margin-top:14px;font-size:17px">Open to materials, mechanical and manufacturing engineering roles and internships in France, Italy and across Europe.</p>
+  </div>
+  <div class="cbox">
+    <div class="cline"><div><span>Email</span><b id="em">deguale97@gmail.com</b></div><button type="button" id="copy">Copy</button></div>
+    <div class="cline"><div><span>LinkedIn</span><b>linkedin.com/in/demelash-abiye</b></div><a class="go" href="https://www.linkedin.com/in/demelash-abiye">Open</a></div>
+    <div class="cline"><div><span>Based in</span><b>Saint-Étienne, France</b></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Demelash Abiye Deguale</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+/* ---- turbine blade drawing ---- */
+const b=document.getElementById('blade');
+const drawBlade=()=>{
+  const W=b.clientWidth,H=b.clientHeight;if(!W||!H)return;
+  const small=W<520;
+  const m={l:small?28:60,r:small?24:70,t:34,btm:small?44:56};
+  const bw=W-m.l-m.r,bh=H-m.t-m.btm;
+  const cx=m.l+bw*0.5;
+  const rootY=m.t+bh, tipY=m.t+bh*0.08;
+  const rw=Math.min(bw*0.34,150), tw=rw*0.62;
+  // airfoil outline: leading edge left, trailing edge right, slight twist
+  const L=(y,t)=>cx-(rw+(tw-rw)*t)*0.5-t*bw*0.06;
+  const R=(y,t)=>cx+(rw+(tw-rw)*t)*0.5+t*bw*0.05;
+  const pts=[];const n=24;
+  for(let i=0;i<=n;i++){const t=i/n,y=rootY-(rootY-tipY)*t;pts.push([L(y,t)-Math.sin(t*Math.PI)*rw*0.12,y])}
+  const right=[];for(let i=n;i>=0;i--){const t=i/n,y=rootY-(rootY-tipY)*t;right.push([R(y,t)+Math.sin(t*Math.PI)*rw*0.05,y])}
+  const path='M'+pts.concat(right).map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z';
+  const platY=rootY, platH=Math.max(16,bh*0.05), platW=rw*1.7;
+  const fir=[];for(let i=0;i<3;i++){const y=platY+platH+i*9;fir.push(`<rect x="${(cx-rw*0.42+i*6).toFixed(1)}" y="${y}" width="${(rw*0.84-i*12).toFixed(1)}" height="7" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`)}
+  // dimension lines
+  const dimX=Math.max(R(tipY,1)+30,cx+platW/2+18);
+  const dx=Math.min(dimX,W-m.r+30);
+  const ys=[tipY,rootY];
+  const leaderY=tipY+bh*0.22, lx=R(leaderY,0.78)+6;
+  const callX=Math.min(W-12,lx+(small?40:70));
+  b.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}">
+  <defs>
+    <linearGradient id="fea" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff4a1c"/><stop offset=".18" stop-color="#ffb020"/><stop offset=".38" stop-color="#ffe55c"/><stop offset=".58" stop-color="#5fd18a"/><stop offset=".8" stop-color="#2aa3e0"/><stop offset="1" stop-color="#1846d1"/>
+    </linearGradient>
+    <clipPath id="bc"><path d="${path}"/></clipPath>
+  </defs>
+  <path d="${path}" fill="url(#fea)"/>
+  <g clip-path="url(#bc)" opacity=".18">${Array.from({length:14},(_,i)=>`<line x1="${m.l}" x2="${W-m.r}" y1="${(tipY+(rootY-tipY)*i/13).toFixed(1)}" y2="${(tipY+(rootY-tipY)*i/13+8).toFixed(1)}" stroke="#000" stroke-width="1"/>`).join('')}</g>
+  <path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="${cx}" x2="${cx}" y1="${tipY-18}" y2="${platY+platH+36}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="14 4 3 4"/>
+  <rect x="${cx-platW/2}" y="${platY}" width="${platW}" height="${platH}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+  ${fir.join('')}
+  <g stroke="var(--ink)" stroke-width="1" fill="var(--ink)">
+    <line x1="${R(tipY,1)+6}" x2="${dx+6}" y1="${tipY}" y2="${tipY}"/>
+    <line x1="${cx+platW/2+4}" x2="${dx+6}" y1="${rootY}" y2="${rootY}"/>
+    <line x1="${dx}" x2="${dx}" y1="${tipY}" y2="${rootY}"/>
+    <path d="M${dx},${tipY} l-4,10 h8z M${dx},${rootY} l-4,-10 h8z" stroke="none"/>
+  </g>
+  ${small?'':`<text x="${dx+8}" y="${(tipY+rootY)/2}" transform="rotate(-90 ${dx+8} ${(tipY+rootY)/2})" text-anchor="middle" dy="10">span L</text>`}
+  <line x1="${lx}" y1="${leaderY}" x2="${callX-4}" y2="${leaderY-26}" stroke="var(--ink)" stroke-width="1"/>
+  <circle cx="${lx}" cy="${leaderY}" r="3" fill="var(--ink)"/>
+  <text x="${callX}" y="${leaderY-30}" text-anchor="end">low stress</text>
+  <text x="${cx-platW/2-8}" y="${rootY-10}" text-anchor="end" font-weight="600" style="fill:#d43a12">${small?'max σ':'max stress at root'}</text>
+  <g transform="translate(${m.l-(small?20:44)},${m.t})">
+    <rect width="12" height="${Math.min(160,bh*0.5)}" fill="url(#fea)" stroke="var(--ink)" stroke-width="1"/>
+    ${small?'':`<text x="18" y="10">low</text><text x="18" y="${Math.min(160,bh*0.5)}">high</text>`}
+  </g>
+  <text x="${W-12}" y="22" text-anchor="end" style="fill:var(--mute)">SECTION A–A · σ von Mises</text>
+  </svg>`;
+};
+const roB=new ResizeObserver(drawBlade);roB.observe(b);
+
+/* ---- grid world ---- */
+const w=document.getElementById('world');
+const C=14,Rw=9;
+const obs=new Set(['2,1','2,2','2,3','5,0','5,1','5,2','8,4','8,5','8,6','4,5','4,6','5,6','10,1','10,2','11,2','6,4','12,6','12,7','1,6','2,6']);
+const route=[[0,8],[0,7],[1,7],[2,7],[3,7],[3,6],[3,5],[3,4],[4,4],[4,3],[5,3],[6,3],[7,3],[7,2],[8,2],[9,2],[9,3],[9,4],[10,4],[11,4],[11,3],[12,3],[13,3],[13,2],[13,1],[13,0]];
+const drawWorld=()=>{
+  const W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;
+  const s=Math.min((W-24)/C,(H-24)/Rw),ox=(W-s*C)/2,oy=(H-s*Rw)/2;
+  let g='';
+  for(let x=0;x<C;x++)for(let y=0;y<Rw;y++){
+    const o=obs.has(x+','+y);
+    g+=`<rect x="${ox+x*s+1}" y="${oy+y*s+1}" width="${s-2}" height="${s-2}" rx="2" fill="${o?'var(--ink)':'var(--panel)'}" ${o?'':'stroke="var(--line)"'}/>`;
+  }
+  const pc=route.map(([x,y])=>(ox+x*s+s/2).toFixed(1)+','+(oy+y*s+s/2).toFixed(1));
+  const [sx,sy]=route[0],[gx,gy]=route[route.length-1];
+  w.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}">${g}
+   <polyline id="rp" points="${pc.join(' ')}" fill="none" stroke="var(--red)" stroke-width="${Math.max(3,s*0.18)}" stroke-linejoin="round" stroke-linecap="round"/>
+   <circle cx="${ox+sx*s+s/2}" cy="${oy+sy*s+s/2}" r="${s*0.34}" fill="var(--blue)"/>
+   <rect x="${ox+gx*s+s*0.18}" y="${oy+gy*s+s*0.18}" width="${s*0.64}" height="${s*0.64}" fill="none" stroke="var(--blue)" stroke-width="3"/>
+   <circle class="tok" r="${s*0.22}" fill="#fff" stroke="var(--red)" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite" path="M${pc.join('L')}"/></circle>
+  </svg>`;
+};
+const roW=new ResizeObserver(drawWorld);roW.observe(w);
+
+/* ---- project cards ---- */
+const icon={
+  door:`<rect x="110" y="20" width="80" height="120" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="178" cy="84" r="4" fill="var(--ink)"/><rect x="128" y="36" width="44" height="44" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="8 4"/><circle cx="150" cy="56" r="10" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M134 80 q16 -18 32 0" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="150" y="128" text-anchor="middle" style="fill:var(--blue)">match ✓</text>`,
+  seed:`<line x1="20" y1="118" x2="280" y2="118" stroke="var(--ink)" stroke-width="2"/>${[50,90,130,170,210,250].map(x=>`<circle cx="${x}" cy="126" r="4" fill="#5a8f2e"/>`).join('')}<rect x="110" y="62" width="90" height="36" rx="4" fill="var(--blue)"/><path d="M135 62 l10 -24 h20 l10 24z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="125" cy="106" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><circle cx="185" cy="106" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><line x1="155" y1="98" x2="155" y2="116" stroke="var(--red)" stroke-width="3"/>`,
+  clean:`<rect x="30" y="110" width="240" height="8" fill="var(--ink)"/><ellipse cx="200" cy="104" rx="14" ry="4" fill="#333"/><rect x="100" y="70" width="80" height="36" rx="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="168" cy="84" r="5" fill="var(--red)"/><path d="M182 80 q14 4 14 16" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="3 3"/><line x1="88" y1="104" x2="192" y2="104" stroke="var(--blue)" stroke-width="4"/><text x="200" y="138" text-anchor="middle">spot</text>`,
+  dict:`<rect x="70" y="28" width="160" height="100" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><line x1="150" y1="28" x2="150" y2="128" stroke="var(--ink)" stroke-width="2"/><text x="110" y="74" text-anchor="middle" style="font-size:20px;font-weight:600">engine</text><text x="190" y="76" text-anchor="middle" style="font-size:26px;fill:var(--blue)">引擎</text><path d="M128 96 h44 m-8 -6 l8 6 l-8 6" fill="none" stroke="var(--red)" stroke-width="2"/>`
+};
+const projects=[
+  {i:'door',t:'Face recognition smart door',d:'A door system that uses facial recognition to automate access control and improve security.',k:['Python','OpenCV','Access control']},
+  {i:'seed',t:'Seed-sowing agricultural mini-robot',d:'Designed and built a small robot that sows seed automatically, improving planting precision and cutting manual labour.',k:['Mechanical design','Automation','Agri-tech']},
+  {i:'clean',t:'Table-cleaning mini robot',d:'An autonomous cleaning robot with obstacle avoidance and black-spot sensing for targeted surface cleaning.',k:['Sensors','Obstacle avoidance','Autonomy']},
+  {i:'dict',t:'Smart English–Chinese dictionary',d:'An application that translates English words into Chinese, using basic NLP techniques, for language learners.',k:['Python','NLP','App']}
+];
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${icon[p.i]}</svg><div class="body"><h3>${p.t}</h3><p>${p.d}</p><ul class="tags">${p.k.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+
+/* ---- certificates ---- */
+const groups=[
+  {h:'Sustainable manufacturing',p:'ANGIE webinar series (Academic Network for a Green and Innovative Europe), co-funded by the Erasmus+ Programme of the European Union.',c:[
+    ['angie-manufacturing','Manufacturing and the Environment','ANGIE Project Consortium · Erasmus+','22 Oct 2025'],
+    ['angie-logistics','Logistics and Environment','ANGIE Project Consortium · Erasmus+','4 Nov 2025'],
+    ['angie-waste','Waste Management and Environment','ANGIE Project Consortium · Erasmus+','20 Nov 2025']]},
+  {h:'Data, machine learning & programming',p:'Self-paced technical courses, completed at 100%.',c:[
+    ['udacity-data-analysis','Data Analysis Fundamentals (Nanodegree)','Udacity','23 Dec 2024','https://www.udacity.com/certificate/e/1e31f422-c065-11ef-9879-ffe3626d35af'],
+    ['mathworks-machine-learning','Machine Learning Onramp','MathWorks Training Services','8 Feb 2022'],
+    ['mathworks-deep-learning','Deep Learning Onramp','MathWorks Training Services','10 Feb 2022'],
+    ['mathworks-reinforcement-learning','Reinforcement Learning Onramp','MathWorks Training Services','23 Feb 2022'],
+    ['mathworks-matlab-fundamentals','MATLAB Fundamentals','MathWorks Training Services','23 Mar 2022'],
+    ['mathworks-matlab-onramp','MATLAB Onramp','MathWorks Training Services','10 Feb 2022'],
+    ['kaggle-python','Python','Kaggle','1 May 2022']]},
+  {h:'AI, resilience & climate action',p:'United Nations training on applying AI and technology to disaster risk reduction and climate resilience.',c:[
+    ['undrr-ai-masterclass','Masterclass series: Leveraging Artificial Intelligence for Disaster Risk Reduction','UNDRR Global Education and Training Institute (GETI)','Sep – Oct 2025'],
+    ['undrr-unitar-workshop','Effective Public Governance and Finance for Disaster Risk Reduction, Local Resilience and Climate Action','UN DESA · UNITAR CIFAL Jeju · UNDRR','17–19 Jun 2025'],
+    ['undrr-paho-training','Inclusive and Technological Innovations for Urban Health and Disaster Risk Reduction','UNDRR · UNOSSC · PAHO joint certificate','Mar 2025']]}
+];
+const all=[];
+document.getElementById('certs').innerHTML=groups.map(g=>`<div class="cgroup"><h3>${g.h}</h3><p>${g.p}</p><div class="cgrid">${g.c.map(c=>{const i=all.push(c)-1;return `<article class="cert"><button type="button" data-i="${i}" aria-label="View certificate: ${c[1]}"><img src="certs/${c[0]}.jpg" alt="Certificate: ${c[1]}, ${c[2]}" loading="lazy"></button><div class="ct"><b>${c[1]}</b><span>${c[2]}</span><span>${c[3]}</span>${c[4]?`<a href="${c[4]}">Verify on Udacity</a>`:''}</div></article>`}).join('')}</div></div>`).join('');
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');let cur=0;
+const show=i=>{cur=(i+all.length)%all.length;const c=all[cur];li.src='certs/'+c[0]+'.jpg';li.alt='Certificate: '+c[1];lc.textContent=c[1]+' · '+c[2]+' · '+c[3]};
+document.getElementById('certs').addEventListener('click',e=>{const bt=e.target.closest('button[data-i]');if(!bt)return;show(+bt.dataset.i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')});
+document.getElementById('lbprev').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbnext').addEventListener('click',()=>show(cur+1));
+document.getElementById('lbclose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+/* ---- copy email ---- */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('em').textContent);cp.textContent='Copied'}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('em'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);cp.textContent='Selected'}
+  setTimeout(()=>cp.textContent='Copy',2000);
+});
+}
+</script>
+</body>
+</html>
