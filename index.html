@@ -54,6 +54,14 @@ h1{font-size:clamp(44px,6vw,72px);font-weight:700}
 .tb span{color:var(--mute)}
 .draw{position:relative;border:1.5px solid var(--ink);background:var(--bg);min-height:420px;display:flex;flex-direction:column}
 .draw .fig{flex:1;position:relative;min-height:360px}
+.b3 canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.b3ui{position:absolute;top:10px;left:10px;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
+.b3ui button{font:inherit;font-weight:600;padding:4px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.b3ui button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.b3leg{position:absolute;top:48px;left:10px;display:grid;grid-template-columns:12px auto;gap:2px 8px;font-size:12px;color:var(--mute);max-width:46%}
+.b3leg i{grid-row:1/3;width:12px;background:linear-gradient(#e62e1f,#f2d926,#1acc73,#00aded,#2145cc)}
+.b3ui[hidden],.b3leg[hidden],.b3[hidden]{display:none}
+.b3leg span:nth-of-type(2){align-self:end}.b3leg small{grid-column:1/3;font-size:11px}
 .fig{position:relative}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .draw .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding:8px 12px;font-size:14px;color:var(--mute)}
@@ -108,6 +116,33 @@ svg text{font-family:"IBM Plex Sans",sans-serif;font-size:13px;fill:var(--ink);p
 .chain{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0;counter-reset:c}
 .chain li{position:relative;padding:8px 0 8px 40px;border-left:2px solid var(--ink);margin-left:13px}
 .chain li:last-child{border-left-color:transparent}
+.fea{margin-top:22px}.fea h3{margin:0 0 10px;font-size:18px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border:1.5px solid var(--ink)}
+.kv div{padding:8px 10px;border-right:1px solid var(--line)}.kv div:last-child{border-right:0}
+.kv dt{font-size:12px;color:var(--mute)}.kv dd{margin:2px 0 0;font-weight:700;font-size:17px}
+.feag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.feag button{padding:0;border:1px solid var(--line);background:none;cursor:zoom-in;aspect-ratio:1;overflow:hidden}
+.feag img{width:100%;height:100%;object-fit:cover;display:block}
+.feag span{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.feanote{font-size:13px;color:var(--mute);margin:8px 0 0}
+.eq{border-left:3px solid var(--blue);background:var(--panel);padding:10px 14px;margin:0 0 12px;display:grid;gap:4px}
+.eq span{font-family:"IBM Plex Serif",Georgia,serif;font-size:17px;color:var(--ink);overflow-x:auto;white-space:nowrap}
+.eq small{font-size:12px;color:var(--mute);line-height:1.5}
+.kv6{grid-template-columns:repeat(6,minmax(0,1fr))}.kv6 dd{font-size:15px}
+@media(max-width:600px){.kv6{grid-template-columns:repeat(3,minmax(0,1fr))}.kv6 div:nth-child(3){border-right:0}.kv6 div:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+.mres{padding-top:0;margin-top:32px}.mres h3{font-size:18px;margin:0 0 12px}.mres h4{margin:0 0 4px;font-size:16px}.mres p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.mcols{display:grid;grid-template-columns:1fr 1.25fr;gap:32px}
+.kv3{grid-template-columns:repeat(3,minmax(0,1fr))}.kv dd small{font-weight:400;font-size:12px;color:var(--mute);display:block}
+.sr{width:100%;border-collapse:collapse;font-size:14px}.sr caption{text-align:left;font-size:12px;color:var(--mute);padding-bottom:4px}
+.sr th,.sr td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}.sr thead th{font-size:12px;color:var(--mute)}
+.sr td{white-space:nowrap}.sr td b{font-weight:600;font-variant-numeric:tabular-nums;margin-left:6px}
+.sr .bar{display:inline-block;width:48px;height:6px;background:var(--line);border-radius:3px;vertical-align:middle;overflow:hidden}
+.sr .bar i{display:block;height:100%;background:var(--mute);border-radius:3px}
+.sr tr.me th{font-weight:700}.sr tr.me .bar i{background:#1d4fa8}
+.mfig{margin-top:18px}.mfig button{aspect-ratio:4/3;background:#fff}.mfig img{object-fit:contain}
+@media(max-width:900px){.mcols{grid-template-columns:1fr}}
+@media(max-width:600px){.sr .bar{display:none}.kv3{grid-template-columns:1fr}.kv3 div{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.kv div:nth-child(2){border-right:0}.kv div:nth-child(-n+2){border-bottom:1px solid var(--line)}.feag{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chain li::before{counter-increment:c;content:counter(c);position:absolute;left:-14px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif}
 .chain li:last-child::before{background:var(--red);border-color:var(--red);color:#fff}
 .chain b{display:block;font-weight:600}
@@ -124,6 +159,10 @@ svg text{font-family:"IBM Plex Sans",sans-serif;font-size:13px;fill:var(--ink);p
 .research h2{font-size:clamp(28px,3.4vw,40px)}
 .gridworld{border:1.5px solid var(--ink);background:var(--bg)}
 .gridworld .fig{min-height:340px}
+.qbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-bottom:1.5px solid var(--ink);font-size:13px;color:var(--mute)}
+.qbar button{font:inherit;font-weight:600;padding:4px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.qbar button:first-child{background:var(--ink);color:var(--bg)}
+#world{cursor:pointer}
 .algos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .algos span{font:600 18px "Barlow Condensed",sans-serif;padding:4px 12px;border:1.5px solid var(--ink);border-radius:3px}
 .pub{border-left:4px solid var(--red);padding:14px 18px;background:var(--panel);margin-top:18px}
@@ -262,15 +301,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </div></section>
 
 <section class="band" id="research" style="border-bottom:1px solid var(--line)"><div class="wrap research">
-  <figure class="gridworld" style="margin:0">
-    <div class="fig" id="world" role="img" aria-label="Grid world with obstacles and a robot's planned path from start to goal"></div>
-    <figcaption class="cap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1.5px solid var(--ink);padding:8px 12px;font-size:14px;color:var(--mute)"><span><b style="color:var(--ink)">Grid-world path planning</b> · illustration</span><span>Start ▸ goal, avoiding obstacles</span></figcaption>
-  </figure>
   <div>
     <div class="curr done">Master's thesis (M.Eng.) · 2021 – 2024</div>
     <h2>Teaching robots to find safer paths</h2>
     <div class="meta"><span><b>Central South University</b>, Changsha</span><span>Control Science &amp; Engineering</span><span>GPA <b>3.90 / 4.0</b></span></div>
-    <p style="color:var(--mute);font-style:italic">Path planning of mobile robots in complex environments using an improved deep reinforcement learning approach</p>
+    <p style="color:var(--mute);font-style:italic">Thesis: mobile robot path planning based on improved deep reinforcement learning methods</p>
     <p style="margin-top:14px">I worked on how a mobile robot plans a route through a cluttered environment. We improved deep reinforcement learning agents so they learn faster, keep further from obstacles and produce smoother paths, testing them in grid worlds and in Gazebo.</p>
     <div class="algos"><span>PF-SAC</span><span>PF-SAC-Risk</span><span>PMR-Dueling DQN</span></div>
     <div class="pub">Publication
@@ -279,6 +314,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <a href="https://doi.org/10.3390/s24051523">Read the paper (open access)</a> · <span style="color:var(--mute)">DOI: 10.3390/s24051523</span>
     </div>
   </div>
+  <figure class="gridworld" style="margin:0">
+    <div class="qbar"><button type="button" id="qtrain">Train agent</button><button type="button" id="qreset">Reset map</button><span id="qstat" aria-live="polite">Live demo</span></div>
+    <div class="fig" id="world" role="img" aria-label="Interactive grid world: a Q-learning agent learns a route from start to goal. Click cells to add or remove obstacles."></div>
+    <figcaption class="cap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1.5px solid var(--ink);padding:8px 12px;font-size:14px;color:var(--mute)"><span><b style="color:var(--ink)">Live demo: Q-learning in your browser</b> · thesis grid reward: +10 goal, −1 obstacle, 0 otherwise</span><span>Click cells to move obstacles · blue = learned value</span></figcaption>
+  </figure>
+</div>
+<div class="wrap mres">
+  <h3>Results from the thesis</h3>
+  <div class="mcols">
+    <div>
+      <h4>Global planning · PF-SAC</h4>
+      <p>Soft Actor-Critic guided by a motion-risk potential field, so the robot plans routes that keep clear of obstacles.</p>
+      <dl class="kv kv3"><div><dt>Planning time vs A*</dt><dd>70% less</dd></div><div><dt>Path risk vs SAC</dt><dd>15% lower</dd></div><div><dt>Episodes to converge</dt><dd>~250 <small>vs ~420 SAC</small></dd></div></dl>
+    </div>
+    <div>
+      <h4>Local planning · PMR-Dueling DQN</h4>
+      <p>Dueling DQN with a redesigned reward and prioritized experience replay, for obstacle avoidance on the move.</p>
+      <div class="eq" aria-label="Shaped reward: r equals round of r a times 5, times 2 to the power d c over d g, plus r ob">
+        <span><i>r</i> = round(5 <i>r</i><sub>a</sub>) · 2<sup><i>d</i><sub>c</sub>/<i>d</i><sub>g</sub></sup> + <i>r</i><sub>ob</sub></span>
+        <small><i>r</i><sub>a</sub> heading alignment · <i>d</i><sub>c</sub>/<i>d</i><sub>g</sub> distance progress · <i>r</i><sub>ob</sub> = −5 if an obstacle is closer than 0.5 m</small>
+      </div>
+      <table class="sr">
+        <caption>Success rate (%)</caption>
+        <thead><tr><th scope="col">Algorithm</th><th scope="col">Grid world</th><th scope="col">Gazebo E-2</th><th scope="col">Gazebo E-3</th></tr></thead>
+        <tbody>
+          <tr class=me><th scope="row">PMR-Dueling DQN (proposed)</th><td><span class="bar"><i style="width:94.3%"></i></span><b>94.3</b></td><td><span class="bar"><i style="width:84.6%"></i></span><b>84.6</b></td><td><span class="bar"><i style="width:79.6%"></i></span><b>79.6</b></td></tr>
+          <tr><th scope="row">DDQN</th><td><span class="bar"><i style="width:83.7%"></i></span><b>83.7</b></td><td><span class="bar"><i style="width:56.4%"></i></span><b>56.4</b></td><td><span class="bar"><i style="width:41.5%"></i></span><b>41.5</b></td></tr>
+          <tr><th scope="row">DQN</th><td><span class="bar"><i style="width:62.8%"></i></span><b>62.8</b></td><td><span class="bar"><i style="width:49.3%"></i></span><b>49.3</b></td><td><span class="bar"><i style="width:32.6%"></i></span><b>32.6</b></td></tr>
+          <tr><th scope="row">Q-learning</th><td><span class="bar"><i style="width:37.4%"></i></span><b>37.4</b></td><td><span class="bar"><i style="width:26.7%"></i></span><b>26.7</b></td><td><span class="bar"><i style="width:21.4%"></i></span><b>21.4</b></td></tr>
+        </tbody>
+      </table>
+      <p class="feanote">E-2: static obstacles · E-3: static and moving obstacles · TurtleBot3 in ROS/Gazebo</p>
+    </div>
+  </div>
+  <div class="feag mfig" id="mfig"></div>
 </div></section>
 
 <section class="band sheet" id="bachelor" style="border-bottom:1px solid var(--line)"><div class="wrap research">
@@ -290,19 +360,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <ol class="chain">
       <li><b>3D model</b><span>Built the turbine blade geometry in SolidWorks.</span></li>
       <li><b>Structural and thermal FEA</b><span>Analysed stresses and temperatures in ANSYS.</span></li>
-      <li><b>Neural-network optimization</b><span>Proposed a backpropagation neural network method to optimize the design under reliability constraints.</span></li>
+      <li><b>Neural-network optimization</b><span>A backpropagation neural network trained on the FEA results stands in for the simulation, and particle swarm optimization (30 particles, 50 generations) searches the six design variables.</span></li>
     </ol>
+    <div class="fea">
+      <h3>Optimization model</h3>
+      <div class="eq" aria-label="Maximize fatigue life N f equals f of x 1 to x 6, subject to a i less than or equal to x i less than or equal to b i">
+        <span>maximize <i>N</i><sub>f</sub> = <i>f</i>(<i>x</i><sub>1</sub>, …, <i>x</i><sub>6</sub>) &nbsp; subject to &nbsp; <i>a</i><sub>i</sub> ≤ <i>x</i><sub>i</sub> ≤ <i>b</i><sub>i</sub></span>
+        <small><i>N</i><sub>f</sub> cycles to failure from the strain-life (Manson–Muralidharan) equation · <i>f</i> the trained neural network</small>
+      </div>
+      <dl class="kv kv6"><div><dt>Mounting</dt><dd>30°</dd></div><div><dt>Inlet</dt><dd>20°</dd></div><div><dt>Outlet</dt><dd>67.78°</dd></div><div><dt>Lag</dt><dd>1.5°</dd></div><div><dt>Height</dt><dd>72 mm</dd></div><div><dt>LE radius</dt><dd>0.96</dd></div></dl>
+      <p class="feanote">Optimal design variables found by the optimizer</p>
+    </div>
+    <div class="fea">
+      <h3>ANSYS results from the thesis</h3>
+      <dl class="kv"><div><dt>Peak stress</dt><dd>1.81 GPa</dd></div><div><dt>Max deformation</dt><dd>0.85 mm</dd></div><div><dt>Max elastic strain</dt><dd>0.0096</dd></div><div><dt>Temperature load</dt><dd>150 – 800 °C</dd></div></dl>
+      <div class="feag" id="feag"></div>
+      <p class="feanote">DD3 nickel-based single-crystal superalloy · 1800 rad/s · inlet gas 540 m/s</p>
+    </div>
   </div>
   <figure class="draw" style="margin:0;align-self:stretch">
     <div class="fig" id="blade" role="img" aria-label="Engineering drawing of a turbine blade with a stress contour from finite element analysis"></div>
-    <figcaption class="cap"><span><b>Turbine blade, structural and thermal FEA</b> · B.Eng. thesis, UESTC</span><span>SolidWorks · ANSYS · BP neural network</span></figcaption>
+    <div class="fig b3" id="blade3d" hidden role="img" aria-label="Interactive 3D model of the turbine blade: drag to rotate"></div>
+    <div class="b3ui" id="bladeui" hidden><button type="button" data-v="metal" aria-pressed="true">3D model</button><button type="button" data-v="fea" aria-pressed="false">Stress view</button><span>Drag to rotate</span></div>
+    <div class="b3leg" id="bladeleg" hidden><i></i><span>Peak 1.81 GPa at the airfoil base</span><span>Low at the tip</span><small>Illustrative, after thesis ANSYS result</small></div>
+    <figcaption class="cap"><span><b>Turbine blade, 3D model</b> · B.Eng. thesis, UESTC · DD3 superalloy</span><span>SolidWorks · ANSYS · BP neural network</span></figcaption>
   </figure>
 </div></section>
 
 <section class="band blue" id="skills"><div class="wrap">
   <div class="head"><h2>Technical skills</h2><p>From the 3D model through simulation to the code that optimises it.</p></div>
   <div class="skills">
-    <div><h3>CAD &amp; design</h3><ul class="tags"><li>SolidWorks</li><li>AutoCAD</li><li>Autodesk Inventor</li></ul></div>
+    <div><h3>CAD &amp; design</h3><ul class="tags"><li>CAD design</li><li>Fusion 360</li><li>SolidWorks</li></ul></div>
     <div><h3>Simulation &amp; analysis</h3><ul class="tags"><li>ANSYS structural</li><li>ANSYS thermal</li><li>FEA</li><li>ANN-based design optimisation</li></ul></div>
     <div><h3>Programming &amp; data</h3><ul class="tags"><li>Python</li><li>MATLAB</li><li>SQL</li><li>C/C++ (basic)</li></ul></div>
     <div><h3>Robotics &amp; automation</h3><ul class="tags"><li>ROS</li><li>Gazebo</li><li>Deep RL: SAC, DQN</li><li>Path planning</li></ul></div>
@@ -443,29 +531,54 @@ const drawBlade=()=>{
 };
 const roB=new ResizeObserver(drawBlade);roB.observe(b);
 
-/* ---- grid world ---- */
+/* ---- grid world: live tabular Q-learning demo ---- */
 const w=document.getElementById('world');
-const C=14,Rw=9;
-const obs=new Set(['2,1','2,2','2,3','5,0','5,1','5,2','8,4','8,5','8,6','4,5','4,6','5,6','10,1','10,2','11,2','6,4','12,6','12,7','1,6','2,6']);
-const route=[[0,8],[0,7],[1,7],[2,7],[3,7],[3,6],[3,5],[3,4],[4,4],[4,3],[5,3],[6,3],[7,3],[7,2],[8,2],[9,2],[9,3],[9,4],[10,4],[11,4],[11,3],[12,3],[13,3],[13,2],[13,1],[13,0]];
-const drawWorld=()=>{
-  const W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;
-  const s=Math.min((W-24)/C,(H-24)/Rw),ox=(W-s*C)/2,oy=(H-s*Rw)/2;
-  let g='';
-  for(let x=0;x<C;x++)for(let y=0;y<Rw;y++){
-    const o=obs.has(x+','+y);
-    g+=`<rect x="${ox+x*s+1}" y="${oy+y*s+1}" width="${s-2}" height="${s-2}" rx="2" fill="${o?'var(--ink)':'var(--panel)'}" ${o?'':'stroke="var(--line)"'}/>`;
-  }
-  const pc=route.map(([x,y])=>(ox+x*s+s/2).toFixed(1)+','+(oy+y*s+s/2).toFixed(1));
-  const [sx,sy]=route[0],[gx,gy]=route[route.length-1];
+const C=14,Rw=9,S=[0,8],G=[13,0],K=(x,y)=>x+','+y;
+const base=['2,1','2,2','2,3','5,0','5,1','5,2','8,4','8,5','8,6','4,5','4,6','5,6','10,1','10,2','11,2','6,4','12,6','12,7','1,6','2,6'];
+let obs=new Set(base),Q,ep,hist,path=[],tok=null,timer=null,geo=null;
+const A=[[1,0],[-1,0],[0,1],[0,-1]],EP=600,stat=document.getElementById('qstat');
+const reset=()=>{Q=new Float32Array(C*Rw*4);ep=0;hist=[];path=[];tok=null;};
+const step=(x,y,a)=>{const nx=x+A[a][0],ny=y+A[a][1];
+  if(nx<0||ny<0||nx>=C||ny>=Rw||obs.has(K(nx,ny)))return [x,y,-1,false];  /* thesis E-1 reward: obstacle -1, robot stays put */
+  if(nx===G[0]&&ny===G[1])return [nx,ny,10,true];                      /* target +10 */
+  return [nx,ny,0,false];};                                            /* any other cell 0 */
+const best=(x,y,rt)=>{const i=(y*C+x)*4;let b=0;for(let a=1;a<4;a++)if(Q[i+a]>Q[i+b]||(rt&&Q[i+a]===Q[i+b]&&Math.random()<.5))b=a;return b;};
+const episode=()=>{const eps=Math.max(.05,1-ep/(EP*.6));let [x,y]=S,ok=false;
+  for(let t=0;t<300;t++){const a=Math.random()<eps?Math.floor(Math.random()*4):best(x,y,1);
+    const [nx,ny,r,done]=step(x,y,a),i=(y*C+x)*4+a,nq=done?0:Q[(ny*C+nx)*4+best(nx,ny)];
+    Q[i]+=.5*(r+.95*nq-Q[i]);x=nx;y=ny;if(done){ok=r>0;break;}}
+  ep++;hist.push(ok);if(hist.length>50)hist.shift();};
+const greedy=()=>{let [x,y]=S;const p=[[x,y]],seen=new Set([K(x,y)]);
+  for(let t=0;t<C*Rw;t++){const [nx,ny,r,done]=step(x,y,best(x,y));if(done&&r<0)return null;
+    x=nx;y=ny;if(seen.has(K(x,y)))return null;seen.add(K(x,y));p.push([x,y]);if(done)return p;}return null;};
+const draw=()=>{const W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;
+  const s=Math.min((W-24)/C,(H-24)/Rw),ox=(W-s*C)/2,oy=(H-s*Rw)/2;geo={s,ox,oy};
+  let mx=1e-6;for(let i=0;i<C*Rw;i++)mx=Math.max(mx,Q[i*4+best(i%C,Math.floor(i/C))]);
+  let g='';for(let x=0;x<C;x++)for(let y=0;y<Rw;y++){const o=obs.has(K(x,y));
+    const v=o?0:Math.max(0,Q[(y*C+x)*4+best(x,y)])/mx;
+    g+=`<rect data-c="${x},${y}" x="${ox+x*s+1}" y="${oy+y*s+1}" width="${s-2}" height="${s-2}" rx="2" fill="${o?'var(--ink)':'var(--panel)'}" ${o?'':'stroke="var(--line)"'}/>`;
+    if(v>.02)g+=`<rect x="${ox+x*s+1}" y="${oy+y*s+1}" width="${s-2}" height="${s-2}" rx="2" fill="#1d4fa8" fill-opacity="${(v*.35).toFixed(2)}" pointer-events="none"/>`;}
+  const pc=path.map(([x,y])=>(ox+x*s+s/2).toFixed(1)+','+(oy+y*s+s/2).toFixed(1)).join(' ');
+  const c=([x,y])=>[ox+x*s+s/2,oy+y*s+s/2];
   w.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}">${g}
-   <polyline id="rp" points="${pc.join(' ')}" fill="none" stroke="var(--red)" stroke-width="${Math.max(3,s*0.18)}" stroke-linejoin="round" stroke-linecap="round"/>
-   <circle cx="${ox+sx*s+s/2}" cy="${oy+sy*s+s/2}" r="${s*0.34}" fill="var(--blue)"/>
-   <rect x="${ox+gx*s+s*0.18}" y="${oy+gy*s+s*0.18}" width="${s*0.64}" height="${s*0.64}" fill="none" stroke="var(--blue)" stroke-width="3"/>
-   <circle class="tok" r="${s*0.22}" fill="#fff" stroke="var(--red)" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite" path="M${pc.join('L')}"/></circle>
-  </svg>`;
-};
-const roW=new ResizeObserver(drawWorld);roW.observe(w);
+   ${path.length?`<polyline points="${pc}" fill="none" stroke="var(--red)" stroke-width="${Math.max(3,s*.18)}" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`:''}
+   <circle cx="${c(S)[0]}" cy="${c(S)[1]}" r="${s*.34}" fill="var(--blue)" pointer-events="none"/>
+   <rect x="${ox+G[0]*s+s*.18}" y="${oy+G[1]*s+s*.18}" width="${s*.64}" height="${s*.64}" fill="none" stroke="var(--blue)" stroke-width="3" pointer-events="none"/>
+   ${tok?`<circle cx="${c(tok)[0]}" cy="${c(tok)[1]}" r="${s*.22}" fill="#fff" stroke="var(--red)" stroke-width="3" pointer-events="none"/>`:''}</svg>`;};
+const say=t=>{stat.textContent=t;};
+const train=()=>{clearInterval(timer);reset();const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick=()=>{for(let k=0;k<(fast?EP:14)&&ep<EP;k++)episode();const p=greedy();path=p||[];
+    say(`Episode ${ep} / ${EP} · success in last 50: ${Math.round(100*hist.filter(Boolean).length/Math.max(1,hist.length))}%`);draw();
+    if(ep>=EP){clearInterval(timer);if(!p){say(`No route found after ${EP} episodes. Try removing an obstacle.`);return;}
+      say(`Trained in ${EP} episodes · path of ${p.length-1} steps`);let i=0;
+      timer=setInterval(()=>{tok=p[i%p.length];i++;draw();},fast?400:160);}};
+  if(fast)tick();else timer=setInterval(tick,40);};
+w.addEventListener('click',e=>{const r=e.target.closest('rect[data-c]');if(!r)return;const k=r.dataset.c;
+  if(k===K(...S)||k===K(...G))return;obs.has(k)?obs.delete(k):obs.add(k);clearInterval(timer);reset();draw();say('Map changed. Press Train to learn a new route.');});
+document.getElementById('qtrain').addEventListener('click',train);
+document.getElementById('qreset').addEventListener('click',()=>{obs=new Set(base);clearInterval(timer);reset();draw();say('Original map. Press Train.');});
+reset();new ResizeObserver(draw).observe(w);
+let started=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;train();}}).observe(w);
 
 /* ---- project cards ---- */
 const icon={
@@ -509,6 +622,12 @@ const show=i=>{cur=(i+L.length)%L.length;const c=L[cur];li.src=c.src;li.alt=c.al
 const open=()=>{if(lb.showModal)lb.showModal();else lb.setAttribute('open','')};
 document.getElementById('cards').addEventListener('click',e=>{const bt=e.target.closest('button[data-g]');if(!bt)return;L=gal;show(+bt.dataset.g);open()});
 document.getElementById('certs').addEventListener('click',e=>{const bt=e.target.closest('button[data-i]');if(!bt)return;L=all;show(+bt.dataset.i);open()});
+const fea=[['ansys-von-mises','Equivalent (von Mises) stress'],['ansys-deformation','Total deformation'],['ansys-strain','Equivalent elastic strain'],['ansys-temperature','Imported temperature load']].map(f=>({src:'fea/'+f[0]+'.jpg',alt:'ANSYS result: '+f[1],cap:f[1]+' · ANSYS results from the thesis',t:f[1]}));
+document.getElementById('feag').innerHTML=fea.map((f,i)=>`<div><button type="button" data-f="${i}" aria-label="View ${f.t}"><img src="${f.src}" alt="${f.alt}" loading="lazy"></button><span>${f.t}</span></div>`).join('');
+document.getElementById('feag').addEventListener('click',e=>{const bt=e.target.closest('button[data-f]');if(!bt)return;L=fea;show(+bt.dataset.f);open()});
+const mfig=[['global-path-comparison','PF-SAC against A*, Dijkstra, APF, RRT, DDPG and SAC'],['pf-sac-paths','PF-SAC global paths to six targets'],['gazebo-scene','Gazebo test environment'],['pmr-dueling-dqn-gazebo','PMR-Dueling DQN paths in Gazebo E-2 and E-3']].map(f=>({src:'mthesis/'+f[0]+'.jpg',alt:'Thesis figure: '+f[1],cap:f[1]+' · figure from the M.Eng. thesis',t:f[1]}));
+document.getElementById('mfig').innerHTML=mfig.map((f,i)=>`<div><button type="button" data-m="${i}" aria-label="View ${f.t}"><img src="${f.src}" alt="${f.alt}" loading="lazy"></button><span>${f.t}</span></div>`).join('');
+document.getElementById('mfig').addEventListener('click',e=>{const bt=e.target.closest('button[data-m]');if(!bt)return;L=mfig;show(+bt.dataset.m);open()});
 document.getElementById('lbprev').addEventListener('click',()=>show(cur-1));
 document.getElementById('lbnext').addEventListener('click',()=>show(cur+1));
 document.getElementById('lbclose').addEventListener('click',()=>lb.close());
@@ -523,6 +642,59 @@ cp.addEventListener('click',async()=>{
   setTimeout(()=>cp.textContent='Copy',2000);
 });
 }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---- 3D turbine blade viewer (three.js, STL parsed here) ---- */
+(function(){
+  const host=document.getElementById('blade3d');
+  if(!host||!window.THREE)return;
+  const fallback=document.getElementById('blade');
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){return;}
+  fetch('model/turbine-blade.stl').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(buf=>{
+    const dv=new DataView(buf),n=dv.getUint32(80,true);
+    const pos=new Float32Array(n*9);
+    for(let i=0;i<n;i++){const o=84+i*50+12;for(let k=0;k<9;k++)pos[i*9+k]=dv.getFloat32(o+k*4,true);}
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    g.computeBoundingBox();
+    const bb=g.boundingBox,c=new THREE.Vector3();bb.getCenter(c);
+    g.translate(-c.x,-c.y,-c.z);
+    g.computeVertexNormals();
+    /* illustrative stress colours: peak at the airfoil base, falling toward the tip (thesis Fig 4-5) */
+    const zb=0-c.z, H=bb.max.z-bb.min.z, col=new Float32Array(pos.length);
+    const ramp=t=>{const s=[[.13,.27,.80],[.0,.68,.93],[.10,.80,.45],[.95,.85,.15],[.90,.18,.12]];t=Math.min(.999,Math.max(0,t))*4;const i=Math.floor(t),f=t-i;return s[i].map((v,k)=>v+(s[i+1][k]-v)*f);};
+    for(let i=0;i<pos.length;i+=3){const z=pos[i+2]-zb;const t=z>.25?Math.exp(-(z-.25)/(H*.16)):z>-5?.3:.12;const r=ramp(t);col[i]=r[0];col[i+1]=r[1];col[i+2]=r[2];}
+    g.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const metal=new THREE.MeshStandardMaterial({color:0xc9ccd2,metalness:.35,roughness:.42});
+    const fea=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.1,roughness:.6});
+    const mesh=new THREE.Mesh(g,metal);
+    const scene=new THREE.Scene(),pivot=new THREE.Group();
+    pivot.add(mesh);pivot.rotation.x=-Math.PI/2;           /* STL is Z-up */
+    const spin=new THREE.Group();spin.add(pivot);scene.add(spin);
+    scene.add(new THREE.HemisphereLight(0xffffff,0x445566,.9));
+    const d1=new THREE.DirectionalLight(0xffffff,1.1);d1.position.set(3,5,4);scene.add(d1);
+    const d2=new THREE.DirectionalLight(0x9fb8ff,.5);d2.position.set(-4,-1,-3);scene.add(d2);
+    const cam=new THREE.PerspectiveCamera(30,1,1,5000),R=H*2.6;
+    host.appendChild(renderer.domElement);renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+    fallback.hidden=true;host.hidden=false;document.getElementById('bladeui').hidden=false;
+    let yaw=.6,pitch=.25,drag=null,auto=true,zoom=1;
+    const place=()=>{const k=zoom*Math.max(1,.85/cam.aspect)*(host.clientWidth<500?1.3:1);cam.position.set(Math.sin(yaw)*Math.cos(pitch)*R*k,Math.sin(pitch)*R*k,Math.cos(yaw)*Math.cos(pitch)*R*k);cam.lookAt(0,0,0);};
+    const size=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();};
+    new ResizeObserver(size).observe(host);size();
+    const cv=renderer.domElement;cv.style.touchAction='pan-y';cv.style.cursor='grab';
+    cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];auto=false;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';});
+    cv.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.01;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];});
+    const up=()=>{drag=null;cv.style.cursor='grab';};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.5,Math.min(2,zoom*(e.deltaY>0?1.08:.93)));},{passive:false});
+    const btns=document.querySelectorAll('#bladeui button'),leg=document.getElementById('bladeleg');
+    btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));const s=b.dataset.v==='fea';mesh.material=s?fea:metal;leg.hidden=!s;}));
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(host);
+    (function loop(){if(vis){if(auto&&!reduce)yaw+=.004;place();renderer.render(scene,cam);}requestAnimationFrame(loop);})();
+  }).catch(()=>{});
+})();
 </script>
 </body>
 </html>
